@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>空巡り — 丘芽美湖 Game Exhibition</title>
-<meta name="description" content="風と、歌と、星をめぐる五つの小さな旅。自作ゲームの展示室。">
+<meta name="description" content="風と、歌と、星をめぐる六つの小さな旅。自作ゲームの展示室。">
 <meta property="og:site_name" content="空巡り">
 <meta property="og:title" content="空巡り — 丘芽美湖 Game Exhibition">
-<meta property="og:description" content="風と、歌と、星をめぐる五つの小さな旅。自作ゲームの展示室。">
+<meta property="og:description" content="風と、歌と、星をめぐる六つの小さな旅。自作ゲームの展示室。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mikookame.github.io/game-gallery/">
-<meta property="og:image" content="https://mikookame.github.io/game-gallery/og.png?v=2">
+<meta property="og:image" content="https://mikookame.github.io/game-gallery/og.png?v=3">
 <meta property="og:image:width" content="2000">
 <meta property="og:image:height" content="1050">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="空巡り — 丘芽美湖 Game Exhibition">
-<meta name="twitter:description" content="風と、歌と、星をめぐる五つの小さな旅。自作ゲームの展示室。">
-<meta name="twitter:image" content="https://mikookame.github.io/game-gallery/og.png?v=2">
+<meta name="twitter:description" content="風と、歌と、星をめぐる六つの小さな旅。自作ゲームの展示室。">
+<meta name="twitter:image" content="https://mikookame.github.io/game-gallery/og.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -47,6 +47,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sky{position:fixed;inset:0;z-index:-4;opacity:0;transition:opacity 1.6s var(--ease)}
 .sky.on{opacity:1}
 .sky--hero{background:linear-gradient(180deg,#070a1c 0%,#151b45 42%,#3b2f58 74%,#9a6a63 100%)}
+.sky--mikuji{background:linear-gradient(180deg,#141233 0%,#33214c 42%,#6f3a52 78%,#a8674f 100%)}
 .sky--hane{background:linear-gradient(180deg,#071a20 0%,#11363c 40%,#4e5644 78%,#a77e4c 100%)}
 .sky--kaze{background:linear-gradient(180deg,#101a26 0%,#22364a 45%,#47627a 82%,#7a909f 100%)}
 .sky--hoshi{background:linear-gradient(180deg,#03040f 0%,#0d0c2c 45%,#1d1642 80%,#352155 100%)}
@@ -69,7 +70,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){.rail{display:none}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:120px clamp(16px,8vw,140px) 100px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:120px clamp(16px,8vw,140px) 130px}
 .hero-kicker{font-family:var(--latin);font-style:italic;font-size:clamp(14px,1.6vw,18px);letter-spacing:.24em;color:var(--muted);margin-bottom:18px}
 .hero-title{font-family:var(--serif);font-weight:800;font-size:clamp(60px,13vw,172px);line-height:1.08;letter-spacing:.1em;white-space:nowrap}
 .hero-title span{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);animation:rise 1.4s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.11s)}
@@ -209,6 +210,10 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
 @keyframes otonote{0%{transform:translate(0,0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translate(var(--nx),-90px) rotate(10deg);opacity:0}}
 .otohop{animation:otohop 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
 @keyframes otohop{0%,62%,100%{transform:none}66%{transform:translateY(-6px)}70%{transform:none}74%{transform:translateY(-4px)}78%{transform:none}}
+.kuji-swing{animation:kujiswing 1.7s ease-in-out infinite alternate}
+@keyframes kujiswing{from{transform:rotate(9deg)}to{transform:rotate(-5deg)}}
+.petal{animation:petal 11s linear infinite}
+@keyframes petal{0%{transform:translate(0,-60px);opacity:0}12%,85%{opacity:1}100%{transform:translate(44px,300px) rotate(320deg);opacity:0}}
 .jarglow{animation:jar 3s ease-in-out infinite alternate}
 @keyframes jar{from{opacity:.55}to{opacity:1}}
 
@@ -224,6 +229,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
 <script>document.documentElement.classList.add('js')</script>
 
 <div class="sky sky--hero on" data-layer="hero"></div>
+<div class="sky sky--mikuji" data-layer="mikuji"></div>
 <div class="sky sky--hane" data-layer="hane"></div>
 <div class="sky sky--kaze" data-layer="kaze"></div>
 <div class="sky sky--hoshi" data-layer="hoshi"></div>
@@ -234,10 +240,11 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
 
 <div class="topbar">
   <a class="mark" href="#top">空巡り</a>
-  <span class="count">Exhibits — 05</span>
+  <span class="count">Exhibits — 06</span>
 </div>
 <nav class="rail" aria-label="展示ナビゲーション">
   <a href="#top" data-for="hero" aria-label="入口"></a>
+  <a href="#torimikuji" data-for="mikuji" aria-label="鳥みくじ"></a>
   <a href="#hanemusubi" data-for="hane" aria-label="羽結び"></a>
   <a href="#kazewatari" data-for="kaze" aria-label="風渡り"></a>
   <a href="#ototsuzuri" data-for="oto" aria-label="音綴り"></a>
@@ -249,20 +256,107 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
 <header class="hero" id="top" data-sky="hero">
   <p class="hero-kicker">丘芽ゲーム工房 作品一覧</p>
   <h1 class="hero-title" aria-label="空巡り"><span style="--i:0">空</span><span style="--i:1">巡</span><span style="--i:2">り</span></h1>
-  <p class="hero-sub">風と、歌と、星をめぐる<br>五つの小さな旅。</p>
+  <p class="hero-sub">風と、歌と、星をめぐる<br>六つの小さな旅。</p>
   <nav class="hero-index" aria-label="作品一覧">
-    <a href="#hanemusubi"><i>01</i><b>羽結び</b><em>Hanemusubi</em></a>
-    <a href="#kazewatari"><i>02</i><b>風渡り</b><em>Kazewatari</em></a>
-    <a href="#ototsuzuri"><i>03</i><b>音綴り</b><em>OtoTsuzuri</em></a>
-    <a href="#hoshitsunagi"><i>04</i><b>ほしつなぎ</b><em>Hoshitsunagi</em></a>
-    <a href="#nightingale-chess"><i>05</i><b>Nightingale Chess</b><em>Chess</em></a>
+    <a href="#torimikuji"><i>01</i><b>鳥みくじ</b><em>ToriMikuji</em></a>
+    <a href="#hanemusubi"><i>02</i><b>羽結び</b><em>Hanemusubi</em></a>
+    <a href="#kazewatari"><i>03</i><b>風渡り</b><em>Kazewatari</em></a>
+    <a href="#ototsuzuri"><i>04</i><b>音綴り</b><em>OtoTsuzuri</em></a>
+    <a href="#hoshitsunagi"><i>05</i><b>ほしつなぎ</b><em>Hoshitsunagi</em></a>
+    <a href="#nightingale-chess"><i>06</i><b>Nightingale Chess</b><em>Chess</em></a>
   </nav>
   <p class="hero-tate">触れると、星がこぼれる。</p>
   <div class="cue">scroll</div>
 </header>
 
 <main>
-<!-- ================= 01 羽結び ================= -->
+<!-- ================= 01 鳥みくじ ================= -->
+<section class="exhibit" id="torimikuji" data-sky="mikuji" data-game="torimikuji" data-roman="ToriMikuji" style="--accent:#ffa58c">
+  <figure class="ex-art reveal">
+    <div class="ex-arch">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="初日の出と鳥居。四羽が笠木に並び、ヤマガラがくじをくわえて飛んでくる">
+        <defs>
+          <linearGradient id="tmBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3679"/><stop offset=".24" stop-color="#8a5b9c"/><stop offset=".5" stop-color="#e78d86"/><stop offset=".76" stop-color="#ffd29c"/></linearGradient>
+          <radialGradient id="tmSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d2"/><stop offset=".2" stop-color="#ffd694" stop-opacity=".85"/><stop offset=".5" stop-color="#ff9f8f" stop-opacity=".42"/><stop offset="1" stop-color="#f58aa0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="tmFuji" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e62ac"/><stop offset=".55" stop-color="#8f79b8"/><stop offset="1" stop-color="#d3a3bd"/></linearGradient>
+          <linearGradient id="tmSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3ecf4"/><stop offset="1" stop-color="#a9a6cf"/></linearGradient>
+        </defs>
+        <rect width="400" height="500" fill="url(#tmBg)"/>
+        <g fill="none" stroke="#ffb3a6" stroke-linecap="round" opacity=".55"><path d="M20 214H92M300 196H372M44 228H76" stroke-width="3"/><path d="M118 52H176M236 38H282" stroke-width="2.4"/></g>
+        <!-- 富士の頂と初日の出 -->
+        <circle cx="200" cy="106" r="136" fill="url(#tmSun)"/>
+        <path d="M-10 396 C84 342 146 214 184 124 Q200 118 216 124 C254 214 316 342 410 396Z" fill="url(#tmFuji)"/>
+        <path d="M138 222 C156 188 172 153 184 124 Q200 118 216 124 C228 153 244 188 262 222 L247 214 L236 232 L222 212 L207 236 L192 213 L178 233 L164 213 L152 230Z" fill="#fbf1f6"/>
+        <circle cx="200" cy="104" r="23" fill="#fffbe9"/>
+        <!-- 森 -->
+        <g fill="#33566f"><path d="M-6 404 L22 300 L50 404Z"/><path d="M36 404 L60 326 L86 404Z"/><path d="M406 404 L378 300 L350 404Z"/><path d="M364 404 L340 326 L314 404Z"/></g>
+        <g fill="#27445c"><path d="M14 404 L38 338 L64 404Z"/><path d="M386 404 L362 338 L336 404Z"/><path d="M70 404 L88 352 L106 404Z"/><path d="M330 404 L312 352 L294 404Z"/></g>
+        <!-- 雪と参道 -->
+        <path d="M0 396 Q90 380 200 388 T400 396 V500 H0Z" fill="url(#tmSnow)"/>
+        <path d="M176 389 L224 389 L300 500 H100Z" fill="#c9c4e0"/>
+        <path d="M170 404 H230 M160 424 H240 M147 448 H253 M131 474 H269" stroke="#a7a2cb" stroke-width="2"/>
+        <!-- 鳥居 -->
+        <path d="M117 176H139L133 436H105ZM283 176H261L267 436H295Z" fill="#d5412b"/>
+        <path d="M117 176H123L112 436H105ZM283 176H277L288 436H295Z" fill="#a82f26"/>
+        <path d="M84 214H316V228H84ZM58 158Q200 186 342 158L337 180Q200 206 63 180Z" fill="#d5412b"/>
+        <path d="M84 228H316V234H84Z" fill="#a82f26"/>
+        <path d="M103 418 H135 V440 H101Z M297 418 H265 V440 H299Z" fill="#2b2336"/>
+        <path d="M48 138 Q200 170 352 138 L345 160 Q200 190 55 160Z" fill="#2b2336"/>
+        <path d="M45 131 Q200 160 355 131 L352 141 Q200 173 48 141Z" fill="#fbf7fb"/>
+        <path d="M186 188 H214 V226 H186Z" fill="#e3b64e"/><path d="M190 192 H210 V222 H190Z" fill="#2b2336"/>
+        <!-- しめ縄と紙垂 -->
+        <path d="M131 243 Q200 266 269 243" fill="none" stroke="#d9b670" stroke-width="9" stroke-linecap="round"/>
+        <path d="M131 243 Q200 266 269 243" fill="none" stroke="#a88140" stroke-width="9" stroke-dasharray="1.5 6.5"/>
+        <path d="M148 251h9v10h5v10h5v10h-9v-9h-5v-10h-5zM180 256h9v10h5v10h5v10h-9v-9h-5v-10h-5zM220 256h-9v10h-5v10h-5v10h9v-9h5v-10h5zM252 251h-9v10h-5v10h-5v10h9v-9h5v-10h5z" fill="#fffdf8"/>
+        <!-- 門松 -->
+        <g id="tmKado"><path d="M50 440 L50 392 L62 382 V440Z" fill="#7fa85a"/><path d="M50 392 L62 382 V390 L50 400Z" fill="#eef0cf"/><path d="M63 440 V374 L75 364 V440Z" fill="#8fb866"/><path d="M63 374 L75 364 V372 L63 382Z" fill="#eef0cf"/><path d="M76 440 V400 L87 391 V440Z" fill="#7fa85a"/><path d="M76 400 L87 391 V399 L76 408Z" fill="#eef0cf"/><path d="M40 436 L52 416 L60 432 L68 412 L76 432 L86 416 L97 436Z" fill="#2f6b4d"/><path d="M46 436 H91 L88 462 H49Z" fill="#d9b670"/><path d="M47 442 H90 M48 453 H89" stroke="#b5382a" stroke-width="3"/></g>
+        <use href="#tmKado" transform="translate(400 0) scale(-1 1)"/>
+      </svg>
+      <svg class="arch-fx" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><path id="tmTama" d="M0 -46C14 -46 19 -36 20 -24C22 -11 17 0 0 0C-17 0 -22 -11 -20 -24C-19 -36 -14 -46 0 -46Z"/><path id="tmHane" d="M-18.5 -25C-28 -17 -27 -6 -20 -3C-16 -9 -17 -17 -18.5 -25Z"/></defs>
+        <!-- 梅の花びら -->
+        <g fill="#ff9db4"><g transform="translate(70 250)"><path class="petal" d="M0 0C3 -6 9 -6 10 0C9 5 3 5 0 0Z"/></g><g transform="translate(330 210)"><path class="petal" style="animation-delay:-4s" d="M0 0C3 -6 9 -6 10 0C9 5 3 5 0 0Z"/></g><g transform="translate(250 90)"><path class="petal" style="animation-delay:-7s" d="M0 0C3 -6 9 -6 10 0C9 5 3 5 0 0Z"/></g><g transform="translate(130 70)"><path class="petal" style="animation-delay:-2s" d="M0 0C3 -6 9 -6 10 0C9 5 3 5 0 0Z"/></g></g>
+        <!-- 笠木の四羽（左からスズメ・ウソ・メジロ・シマエナガ） -->
+        <g transform="translate(92 139)"><g class="otohop" style="animation-delay:-.6s"><path d="M-7 0V5M7 0V5" stroke="#6d5a50" stroke-width="2.5"/><use href="#tmTama" fill="#f6ead9"/><path d="M0 -46C14 -46 19 -37 19.8 -29C12 -34 6 -32 0 -28C-6 -32 -12 -34 -19.8 -29C-19 -37 -14 -46 0 -46Z" fill="#a5502f"/><ellipse cx="-13" cy="-24" rx="3" ry="3.6" fill="#6b5753"/><ellipse cx="13" cy="-24" rx="3" ry="3.6" fill="#6b5753"/><ellipse cx="0" cy="-20" rx="4" ry="3" fill="#6b5753"/><path d="M-4 -28H4L0 -21.5Z" fill="#4a4342"/><circle cx="-8" cy="-30" r="2.2" fill="#1d181b"/><circle cx="8" cy="-30" r="2.2" fill="#1d181b"/><g fill="#8b3e27"><use href="#tmHane"/><use href="#tmHane" transform="scale(-1 1)"/></g></g></g>
+        <g transform="translate(150 144) scale(1.04)"><g class="otohop" style="animation-delay:-3.1s"><path d="M-7 0V5M7 0V5" stroke="#5a4f57" stroke-width="2.5"/><use href="#tmTama" fill="#a7bccd"/><path d="M-20.5 -20C-20 -36 -14 -46 0 -46C14 -46 20 -36 20.5 -20C14 -13 -14 -13 -20.5 -20Z" fill="#ef7f86"/><path d="M0 -46C12 -46 17.5 -38 19 -31C10 -34 5 -30 0 -27C-5 -30 -10 -34 -19 -31C-17.5 -38 -12 -46 0 -46Z" fill="#3a3642"/><path d="M-4 -29H4L0 -23Z" fill="#26222a"/><circle cx="-8" cy="-31" r="2.2" fill="#100d10"/><circle cx="8" cy="-31" r="2.2" fill="#100d10"/><g fill="#6d7f9b"><use href="#tmHane"/><use href="#tmHane" transform="scale(-1 1)"/></g></g></g>
+        <g transform="translate(252 144) scale(.86)"><g class="otohop" style="animation-delay:-1.9s"><path d="M-7 0V5M7 0V5" stroke="#6d6a50" stroke-width="2.5"/><use href="#tmTama" fill="#f2efd2"/><path d="M-20.5 -19C-20 -36 -14 -46 0 -46C14 -46 20 -36 20.5 -19C13 -25 7 -25 0 -23C-7 -25 -13 -25 -20.5 -19Z" fill="#a9c14e"/><path d="M-9 -23C-5 -25 5 -25 9 -23C7 -15 -7 -15 -9 -23Z" fill="#f3d859"/><circle cx="-8" cy="-31" r="4.6" fill="#fffdf4"/><circle cx="8" cy="-31" r="4.6" fill="#fffdf4"/><path d="M-3.5 -28H3.5L0 -22Z" fill="#4a4a3c"/><circle cx="-8" cy="-31" r="2.3" fill="#1d1c14"/><circle cx="8" cy="-31" r="2.3" fill="#1d1c14"/><g fill="#8ba53b"><use href="#tmHane"/><use href="#tmHane" transform="scale(-1 1)"/></g></g></g>
+        <g transform="translate(306 139) scale(.74)"><g class="otohop" style="animation-delay:-4.2s"><path d="M-7 0V5M7 0V5" stroke="#55505a" stroke-width="2.5"/><use href="#tmTama" fill="#fffefb"/><path d="M-3 -28H3L0 -23Z" fill="#3a353c"/><circle cx="-8" cy="-30" r="2.5" fill="#1d181b"/><circle cx="8" cy="-30" r="2.5" fill="#1d181b"/><g fill="#5f5b68"><use href="#tmHane"/><use href="#tmHane" transform="scale(-1 1)"/></g></g></g>
+        <!-- くじをくわえて飛ぶヤマガラ -->
+        <g transform="translate(186 346) scale(1.16)"><g class="drift" style="--dx:6px;--dy:-10px">
+          <path class="kwing" d="M-14 -12C-24 -34 -20 -56 -4 -66C4 -58 10 -44 12 -14Z" fill="#8fa3bd"/>
+          <path d="M-24 0L-58 -8L-55 6L-24 11Z" fill="#54637e"/>
+          <path d="M-31 3C-22 -19 4 -24 22 -15C33 -8 32 7 22 15C6 26 -19 22 -31 3Z" fill="#d97d42"/>
+          <path d="M-31 3C-22 -18 0 -23 14 -18C6 -5 -12 3 -31 3Z" fill="#6f86a6"/>
+          <circle cx="24" cy="-15" r="14.5" fill="#f7e8ce"/>
+          <path d="M9.6 -13C9 -28 26 -36 37 -22C28 -24 20 -20 17 -9C14 -10 11 -11 9.6 -13Z" fill="#2c2630"/>
+          <path d="M37 -9C34 0 24 3 17 -2C24 -3 29 -7 33 -11Z" fill="#2c2630"/>
+          <g transform="translate(41 -15)"><g class="kuji-swing"><path d="M-8 0H14V50H-8Z" fill="#fffaf0"/><path d="M-5 4H11V27H-5Z" fill="#cf3b28"/><path d="M-2 32V46M3 32V43M8 32V46" stroke="#8d8288" stroke-width="1.7"/></g></g>
+          <path d="M35 -20L50 -13.5L35 -9Z" fill="#3b3438"/>
+          <circle cx="28.5" cy="-18" r="2.3" fill="#1a1519"/>
+          <g class="kwing"><path d="M-20 -8C-34 -34 -30 -58 -14 -70C-4 -58 6 -40 8 -10Z" fill="#56678a"/><path d="M-16 -60C-20 -44 -18 -28 -12 -14M-9 -56C-9 -42 -6 -28 -2 -15" fill="none" stroke="#8fa3bd" stroke-width="2" stroke-linecap="round"/></g>
+        </g></g>
+      </svg>
+    </div>
+    <figcaption><span>Omikuji</span><span>3D · Browser</span></figcaption>
+  </figure>
+  <div class="ex-text">
+    <p class="ex-no reveal"><small>No.</small>01</p>
+    <p class="ex-badge reveal">NEWEST · OMIKUJI</p>
+    <h2 class="ex-title reveal">鳥みくじ<span class="ex-roman">ToriMikuji</span></h2>
+    <p class="ex-lead reveal" style="--d:.1s">五羽の鳥が、今日の運を引いてくる。</p>
+    <p class="ex-desc reveal" style="--d:.15s">選んだ鳥が神社へお参りに行って、くじをくわえて帰ってくる。<br>お参りも、くじのひと言も、鳥によって違う。<br>五羽とも引いた日は、いいことがある。</p>
+    <dl class="ex-spec reveal" style="--d:.2s">
+      <dt>形式</dt><dd>3D／ブラウザ</dd>
+      <dt>鳥</dt><dd style="word-break:keep-all">スズメ・<wbr>メジロ・<wbr>ヤマガラ・<wbr>ウソ・<wbr>シマエナガ</dd>
+      <dt>回数</dt><dd>鳥ごとに一日一回</dd>
+    </dl>
+    <div class="ex-actions reveal" style="--d:.25s">
+      <a class="btn btn-play js-play" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>引いてみる ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 羽結び ================= -->
 <section class="exhibit" id="hanemusubi" data-sky="hane" data-game="hanemusubi" data-roman="Hanemusubi" style="--accent:#ecc57e">
   <figure class="ex-art reveal">
     <div class="ex-arch">
@@ -300,11 +394,11 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
     <figcaption><span>Prototype</span><span>3D · Browser</span></figcaption>
   </figure>
   <div class="ex-text">
-    <p class="ex-no reveal"><small>No.</small>01</p>
-    <p class="ex-badge reveal">NEWEST · PROTOTYPE</p>
+    <p class="ex-no reveal"><small>No.</small>02</p>
+    <p class="ex-badge reveal">PROTOTYPE</p>
     <h2 class="ex-title reveal">羽結び<span class="ex-roman">Hanemusubi</span></h2>
     <p class="ex-lead reveal" style="--d:.1s">歌声が、ばらばらの翼をひとつに結ぶ。</p>
-    <p class="ex-desc reveal" style="--d:.15s">空を飛び回りながら歌い、仲間の鳥たちを集めて渡り先を目指す3Dゲーム。<br>歌声に応えて仲間が加わり、小さな群れが大きな渡りへ。<br>旅で出会った仲間たちは図鑑に記録され、いつでも再会できる。<br>現在制作中の最新作のプロトタイプ版。</p>
+    <p class="ex-desc reveal" style="--d:.15s">空を飛び回りながら歌い、仲間の鳥たちを集めて渡り先を目指す3Dゲーム。<br>歌声に応えて仲間が加わり、小さな群れが大きな渡りへ。<br>旅で出会った仲間たちは図鑑に記録され、いつでも再会できる。<br>現在制作中のプロトタイプ版。</p>
     <dl class="ex-spec reveal" style="--d:.2s">
       <dt>形式</dt><dd>3D／ブラウザ</dd>
       <dt>遊び</dt><dd>歌で群れを集め、渡り先をめざす</dd>
@@ -316,7 +410,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
   </div>
 </section>
 
-<!-- ================= 02 風渡り ================= -->
+<!-- ================= 03 風渡り ================= -->
 <section class="exhibit" id="kazewatari" data-sky="kaze" data-game="kazewatari" data-roman="Kazewatari" style="--accent:#cfe0ea">
   <figure class="ex-art reveal">
     <div class="ex-arch">
@@ -357,7 +451,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
     <figcaption><span>First Work</span><span>2D · Browser</span></figcaption>
   </figure>
   <div class="ex-text">
-    <p class="ex-no reveal"><small>No.</small>02</p>
+    <p class="ex-no reveal"><small>No.</small>03</p>
     <p class="ex-badge reveal">FIRST WORK</p>
     <h2 class="ex-title reveal">風渡り<span class="ex-roman">Kazewatari</span></h2>
     <p class="ex-lead reveal" style="--d:.1s">指先の一筆が、小さな翼の追い風になる。</p>
@@ -373,7 +467,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
   </div>
 </section>
 
-<!-- ================= 03 音綴り ================= -->
+<!-- ================= 04 音綴り ================= -->
 <section class="exhibit" id="ototsuzuri" data-sky="oto" data-game="ototsuzuri" data-roman="OtoTsuzuri" style="--accent:#f3c9a2">
   <figure class="ex-art reveal">
     <div class="ex-arch">
@@ -439,7 +533,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
     <figcaption><span>Music Box</span><span>3D · Browser</span></figcaption>
   </figure>
   <div class="ex-text">
-    <p class="ex-no reveal"><small>No.</small>03</p>
+    <p class="ex-no reveal"><small>No.</small>04</p>
     <p class="ex-badge reveal">MUSIC PLAYER</p>
     <h2 class="ex-title reveal">音綴り<span class="ex-roman">OtoTsuzuri</span></h2>
     <p class="ex-lead reveal" style="--d:.1s">窓辺のオルゴールが、旅の歌を奏でる。</p>
@@ -455,7 +549,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
   </div>
 </section>
 
-<!-- ================= 04 ほしつなぎ ================= -->
+<!-- ================= 05 ほしつなぎ ================= -->
 <section class="exhibit" id="hoshitsunagi" data-sky="hoshi" data-game="hoshitsunagi" data-roman="Hoshitsunagi" style="--accent:#c9b6ff">
   <figure class="ex-art reveal">
     <div class="ex-arch">
@@ -496,7 +590,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
     <figcaption><span>Star Collection</span><span>Browser</span></figcaption>
   </figure>
   <div class="ex-text">
-    <p class="ex-no reveal"><small>No.</small>04</p>
+    <p class="ex-no reveal"><small>No.</small>05</p>
     <p class="ex-badge reveal">STAR COLLECTION</p>
     <h2 class="ex-title reveal">ほしつなぎ<span class="ex-roman">Hoshitsunagi</span></h2>
     <p class="ex-lead reveal" style="--d:.1s">レイチェルと一緒に、のんびり夜空を眺めるひとときを。</p>
@@ -512,7 +606,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
   </div>
 </section>
 
-<!-- ================= 05 Nightingale Chess ================= -->
+<!-- ================= 06 Nightingale Chess ================= -->
 <section class="exhibit" id="nightingale-chess" data-sky="chess" data-game="nightingale" data-roman="Nightingale" style="--accent:#e3b778">
   <figure class="ex-art reveal">
     <div class="ex-arch">
@@ -655,7 +749,7 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
     <figcaption><span>Jazz Club</span><span>3D · Claude</span></figcaption>
   </figure>
   <div class="ex-text">
-    <p class="ex-no reveal"><small>No.</small>05</p>
+    <p class="ex-no reveal"><small>No.</small>06</p>
     <p class="ex-badge reveal">CHESS</p>
     <h2 class="ex-title ex-title--latin reveal">Nightingale Chess<span class="ex-roman">ナイチンゲール・チェス</span></h2>
     <p class="ex-lead reveal" style="--d:.1s">夜のジャズクラブで、鳥たちとチェスを。</p>
@@ -698,6 +792,17 @@ footer .copy{margin-top:48px;font-size:12px;color:var(--muted);letter-spacing:.2
 const SITE = {
   artist: "丘芽美湖",
   games: {
+    torimikuji: {
+      title: "鳥みくじ",
+      // 年の付かない入口。いつも一番新しい年へ飛ぶ。年が替わったら shots を撮り直す
+      play: "https://mikookame.github.io/torimikuji/",
+      thumb: "",
+      shots: [
+        { src: "shots/torimikuji-01.mp4", poster: "shots/torimikuji-01-poster.jpg", cap: "お参りして、くじを引く" },
+        { src: "shots/torimikuji-01.jpg", cap: "スズメの大吉" },
+        { src: "shots/torimikuji-02.jpg", cap: "五羽参り" }
+      ]
+    },
     hanemusubi: {
       title: "羽結び",
       play: "https://mikookame.github.io/hanemusubi/play",
@@ -924,7 +1029,7 @@ const SITE = {
   $$('.reveal').forEach(el => ro.observe(el));
 
   /* ---- sky switching ---- */
-  const tints = { hero: [255, 240, 220], hane: [255, 226, 160], kaze: [214, 232, 244], hoshi: [214, 200, 255], oto: [255, 214, 178], chess: [255, 222, 170] };
+  const tints = { hero: [255, 240, 220], mikuji: [255, 226, 214], hane: [255, 226, 160], kaze: [214, 232, 244], hoshi: [214, 200, 255], oto: [255, 214, 178], chess: [255, 222, 170] };
   let target = tints.hero.slice(), cur = tints.hero.slice();
   const setSky = key => {
     $$('.sky').forEach(l => l.classList.toggle('on', l.dataset.layer === key));
